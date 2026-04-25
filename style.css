@@ -1,0 +1,659 @@
+/*
+Theme Name: Aari
+Theme URI:
+Author: Imtiaz Shamim
+Author URI: https://imtiazshamim.com/
+Description: Aari is a minimalist, responsive WordPress blog theme by Blog Way.** It offers unlimited colors and flexible post layouts for images and text. Clean and modern in design, it includes full-width and sidebar templates, custom widgets, a post carousel, and an image lightbox—perfect for simple, elegant blogging.
+Version: 4.0.0
+Tested up to: 6.9
+Requires PHP: 7.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: aari
+Tags: one-column, two-columns, right-sidebar, custom-background, custom-logo, custom-header, custom-colors, custom-menu, featured-images, threaded-comments, editor-style, translation-ready, blog
+
+This theme, like WordPress, is licensed under the GPL.
+Use it to make something cool, have fun, and share what you've learned with others.
+
+aari is based on Underscores http://underscores.me/, (C) 2012-2016 Automattic, Inc.
+Underscores is distributed under the terms of the GNU GPL v2 or later.
+
+Normalizing styles have been helped along thanks to the fine work of
+Nicolas Gallagher and Jonathan Neal http://necolas.github.io/normalize.css/
+*/
+
+/*--------------------------------------------------------------
+>>> TABLE OF CONTENTS:
+----------------------------------------------------------------
+# Normalize
+# Typography
+# Elements
+# Forms
+# Navigation
+		## Links
+		## Menus
+# Accessibility
+# Alignments
+# Widgets
+# Content
+		## Posts and pages
+		## Comments
+# Infinite scroll
+# Media
+		## Captions
+		## Galleries
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# Variables API (Design Tokens)
+--------------------------------------------------------------*/
+:root {
+  /* Colors */
+  --color-primary: #fd4145;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-bg-light: #fafafa;
+  --color-text-darker: #212121;
+  --color-text-dark: #333;
+  --color-text-gray: #707070;
+  --color-text-gray-alt: #777;
+  --color-gray-dark: #303133;
+  --color-border-main: #eaeaea;
+  --color-gray-lighter: #eee;
+
+  /* Shared Alpha Colors */
+  --shadow-overlay: rgba(0, 0, 0, 0.15);
+  --shadow-overlay-dark: rgba(0, 0, 0, 0.43);
+
+  /* Generic Box Sizing & Radius */
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 5px;
+
+  /* Shared Spacing Tokens (Padding/Margins) */
+  --space-xxs: 4px;
+  --space-xs: 5px;
+  --space-sm: 10px;
+  --space-md: 15px;
+  --space-lg: 20px;
+  --space-xl: 30px;
+  --space-2xl: 40px;
+  --space-3xl: 50px;
+  --space-4xl: 60px;
+  --space-5xl: 80px;
+
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-25: 25px;
+
+  /* Shared Font Sizes */
+  --font-size-sm: 14px;
+  --font-size-base: 15px;
+}
+
+/*--------------------------------------------------------------
+# Normalize
+--------------------------------------------------------------*/
+html {
+  font-family: sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+}
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+main,
+menu,
+nav,
+section,
+summary {
+  display: block;
+}
+audio,
+canvas,
+progress,
+video {
+  display: inline-block;
+  vertical-align: baseline;
+}
+audio:not([controls]) {
+  display: none;
+  height: 0;
+}
+[hidden],
+template {
+  display: none;
+}
+a {
+  background-color: transparent;
+  color: var(--color-primary);
+}
+a:active,
+a:hover {
+  outline: 0;
+}
+abbr[title] {
+  border-bottom: 1px dotted;
+}
+dfn {
+  font-style: italic;
+}
+mark {
+  background: #ff0;
+  color: var(--color-black);
+}
+small {
+  font-size: 80%;
+}
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sup {
+  top: -0.5em;
+}
+sub {
+  bottom: -0.25em;
+}
+img {
+  border: 0;
+}
+svg:not(:root) {
+  overflow: hidden;
+}
+figure {
+  margin: 1em var(--space-2xl);
+}
+hr {
+  box-sizing: content-box;
+  height: 0;
+}
+pre {
+  overflow: auto;
+}
+code,
+kbd,
+pre,
+samp {
+  font-family: monospace, monospace;
+  font-size: 1em;
+}
+button,
+input,
+optgroup,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+  margin: 0;
+}
+button {
+  overflow: visible;
+}
+button,
+select {
+  text-transform: none;
+}
+button,
+html input[type="button"],
+input[type="reset"],
+input[type="submit"] {
+  -webkit-appearance: button;
+  cursor: pointer;
+}
+button[disabled],
+html input[disabled] {
+  cursor: default;
+}
+button::-moz-focus-inner,
+input::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+input {
+  line-height: normal;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  box-sizing: border-box;
+  padding: 0;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  height: auto;
+}
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+fieldset {
+  border: 1px solid #c0c0c0;
+  margin: 0 2px;
+  padding: 0.35em 0.625em 0.75em;
+}
+legend {
+  border: 0;
+  padding: 0;
+}
+textarea {
+  overflow: auto;
+}
+optgroup {
+  font-weight: bold;
+}
+li > ul,
+li > ol {
+  padding-left: 2rem;
+}
+ul,
+ol {
+  margin: 0 0 28px 0;
+  padding: 0;
+}
+ul {
+  list-style: disc;
+}
+ol {
+  list-style: decimal;
+}
+li > ul,
+li > ol {
+  margin: 0 0 0 23px;
+}
+.entry-content li,
+.comment-content li,
+.mu_register li {
+  margin: 0 0 0 36px;
+  margin: 0 0 0 2.571428571rem;
+}
+.entry-content ol,
+.comment-content ol,
+.entry-content ul,
+.comment-content ul,
+.mu_register ul {
+  margin: 0 0 24px;
+  margin: 0 0 1.714rem;
+  line-height: 1.714285714;
+}
+.entry-content ul ul,
+.comment-content ul ul,
+.entry-content ol ol,
+.comment-content ol ol,
+.entry-content ul ol,
+.comment-content ul ol,
+.entry-content ol ul,
+.comment-content ol ul {
+  margin-bottom: 0;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin-bottom: var(--space-lg);
+}
+td,
+th {
+  padding: 0;
+}
+td,
+th {
+  border: 1px solid #ddd;
+  padding: var(--space-8);
+}
+tr:hover {
+  background-color: #ddd;
+}
+th {
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-12);
+  text-align: left;
+}
+.entry-content dl,
+.comment-content dl {
+  margin: 0 24px;
+  margin: 0 1.714285714rem;
+}
+.entry-content dt,
+.comment-content dt {
+  font-weight: bold;
+  line-height: 1.714285714;
+}
+dd {
+  margin: 0 1rem 1rem !important;
+}
+.format-quote blockquote {
+  border-left: 2px solid var(--color-primary);
+  margin-left: 0;
+  padding: 0 0 0 1rem;
+}
+.entry-content dd,
+.comment-content dd {
+  line-height: 1.714285714;
+  margin-bottom: 24px;
+  margin-bottom: 1.714285714rem;
+}
+.entry-content address,
+.comment-content address {
+  display: block;
+  line-height: 1.714285714;
+  margin: 0 0 24px;
+  margin: 0 0 1.714285714rem;
+  font-style: italic;
+}
+.entry-content abbr,
+.comment-content abbr,
+.entry-content dfn,
+.comment-content dfn,
+.entry-content acronym,
+.comment-content acronym {
+  border-bottom: 1px dotted #666 !important;
+  cursor: help;
+}
+.entry-content del {
+  text-decoration: line-through !important;
+}
+ins {
+  background: #fff9c0;
+  text-decoration: none;
+}
+.entry-content img {
+}
+/*-------------------------------------------------------------- # Forms --------------------------------------------------------------*/
+button,
+input[type="button"],
+input[type="reset"],
+input[type="submit"] {
+  border: 1px solid;
+  border-color: #ccc #ccc #bbb;
+  border-radius: var(--radius-sm);
+  background: #e6e6e6;
+  color: rgba(0, 0, 0, 0.8);
+  font-size: 12px;
+  font-size: 0.75rem;
+  line-height: 1;
+  padding: 0.6em 1em 0.4em;
+}
+button:hover,
+input[type="button"]:hover,
+input[type="reset"]:hover,
+input[type="submit"]:hover {
+  border-color: #ccc #bbb #aaa;
+}
+
+select {
+  border: 1px solid #ccc;
+}
+textarea {
+  width: 100%;
+}
+/*-------------------------------------------------------------- # Accessibility --------------------------------------------------------------*/
+/* Text meant only for screen readers. */
+.screen-reader-text {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute !important;
+  width: 1px;
+  word-wrap: normal !important;
+  /* Many screen reader and browser combinations announce broken words as they would appear visually. */
+}
+
+/*-------------------------------------------------------------- # Alignments --------------------------------------------------------------*/
+.alignleft {
+  float: left;
+  margin: 7px 28px 28px 0;
+}
+.alignright {
+  float: right;
+  margin: 7px 0 28px 28px;
+}
+.aligncenter {
+  clear: both;
+  display: block;
+  margin: 7px auto;
+}
+.alignleft,
+.alignright {
+  /* Let's work to make this !important unnecessary */
+}
+.alignleft figcaption {
+  clear: left;
+}
+.alignright figcaption {
+  clear: right;
+}
+.alignleft img,
+.alignleft figcaption {
+  float: left;
+  margin-right: 1.5em;
+}
+.alignright img {
+  float: right;
+  margin-left: 1.5em;
+}
+.alignright figcaption {
+  float: none;
+  padding-top: var(--space-xs);
+}
+.aligncenter {
+  clear: both;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.entry-content img,
+.comment-content img,
+.widget img,
+img.header-image,
+.author-avatar img,
+img.wp-post-image {
+  border-radius: var(--radius-sm);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+.entry-content img {
+  height: auto;
+  width: auto;
+}
+img.alignleft,
+.wp-caption.alignleft {
+  margin: var(--space-12) 24px var(--space-12) 0;
+  margin: 0.857142857rem 1.714285714rem 0.857142857rem 0;
+}
+article.format-aside .aside {
+  padding: 24px 24px 0;
+  padding: 1.714285714rem;
+  background: #d2e0f9;
+  border-left: 22px solid #a8bfe8;
+}
+.sidebar .menu {
+  list-style: none;
+  margin: 0px;
+  padding: 0px;
+}
+.sidebar .menu ul {
+  list-style: none;
+  margin: 0px;
+  padding: 0px;
+}
+.sidebar .menu li {
+  list-style: none;
+  margin: 0px;
+  padding: 0px;
+  line-height: 1.6em;
+}
+/*-------------------------------------------------------------- # Widgets --------------------------------------------------------------*/
+.widget-area {
+  width: 25%;
+}
+.widget {
+  margin: 0 0 1.5em;
+  /* Make sure select elements fit in widgets. */
+}
+.widget select {
+  max-width: 100%;
+}
+/*-------------------------------------------------------------- # Infinite scroll --------------------------------------------------------------*/
+/* Globally hidden elements when Infinite Scroll is supported and in use. */
+.infinite-scroll .posts-navigation,
+.infinite-scroll.neverending .site-footer {
+  /* Theme Footer (when set to scrolling) */
+  display: none;
+}
+/* When Infinite Scroll has reached its end we need to re-display elements that were hidden (via .neverending) before. */
+.infinity-end.neverending .site-footer {
+  display: block;
+}
+/*-------------------------------------------------------------- # Media --------------------------------------------------------------*/
+.page-content .wp-smiley,
+.entry-content .wp-smiley,
+.comment-content .wp-smiley {
+  border: none;
+  margin-bottom: 0;
+  margin-top: 0;
+  padding: 0;
+}
+/* Make sure embeds and iframes fit their containers. */
+embed,
+iframe,
+object {
+  max-width: 100%;
+}
+/* Make sure logo link wraps around logo image. */
+.custom-logo-link {
+  display: inline-block;
+}
+/*-------------------------------------------------------------- ## Captions --------------------------------------------------------------*/
+.wp-caption {
+  margin-bottom: 1.5em;
+  max-width: 100%;
+}
+.wp-caption img[class*="wp-image-"] {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.wp-caption .wp-caption-text {
+  margin: 0.8075em 0;
+  font-size: var(--font-size-sm);
+  color: #797979;
+}
+.wp-caption-text {
+  text-align: center;
+}
+/*-------------------------------------------------------------- ## Galleries --------------------------------------------------------------*/
+.gallery {
+  margin-bottom: 1.5em;
+}
+.gallery-item {
+  display: inline-block;
+  text-align: center;
+  vertical-align: top;
+  width: 100%;
+}
+.gallery .gallery-icon img {
+  height: auto;
+  max-width: 100%;
+  width: 90%;
+}
+.gallery .gallery-icon a {
+  width: 100%;
+}
+.gallery-caption {
+}
+.gallery-columns-2 .gallery-item {
+  max-width: 50%;
+}
+.gallery-columns-3 .gallery-item {
+  max-width: 33.3333333333%;
+}
+.gallery-columns-4 .gallery-item {
+  max-width: 25%;
+}
+.gallery-columns-5 .gallery-item {
+  max-width: 20%;
+}
+.gallery-columns-6 .gallery-item {
+  max-width: 16.6666666667%;
+}
+.gallery-columns-7 .gallery-item {
+  max-width: 14.2857142857%;
+}
+.gallery-columns-8 .gallery-item {
+  max-width: 12.5%;
+}
+.gallery-columns-9 .gallery-item {
+  max-width: 11.1111111111%;
+}
+.gallery-caption {
+  display: block;
+}
+/* =Single audio/video attachment view -------------------------------------------------------------- */
+.attachment .entry-content .mejs-audio {
+  max-width: 400px;
+}
+.attachment .entry-content .mejs-container {
+  margin-bottom: 24px;
+}
+.mejs-container {
+  width: 650px !important;
+}
+/*-------------------------------------------------------------- # Others --------------------------------------------------------------*/
+.main_p .entry_header_small .tagcloud span.namee {
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+}
+.main_p .entry_header_small .catloud {
+  margin-bottom: var(--space-sm);
+}
+figure {
+  width: auto;
+}
+.post_info_wrapper {
+  display: inline-block;
+  width: 100%;
+}
+.post_info_wrapper .page-links {
+  clear: both;
+}
+.entry-content .post_bottom_meta {
+  margin-bottom: var(--space-lg);
+}
+.bypostauthor {
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font-size: var(--font-size-base);
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  line-height: 1;
+  speak: none;
+  text-align: left;
+  text-decoration: inherit;
+  text-transform: none;
+  vertical-align: top;
+}
+
+#content {
+  overflow: hidden;
+}
+#comments img {
+  width: auto;
+}
+#sidebar img {
+  width: auto;
+}

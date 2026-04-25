@@ -1,0 +1,45 @@
+# Aari
+
+**Contributors:** emtiaz51921  
+**Author URI:** https://imtiazshamim.com/  
+**Requires at least:** 5.0  
+**Tested up to:** 6.9  
+**Requires PHP:** 7.0  
+**Stable tag:** 4.0.0  
+**Tags:** one-column, two-columns, right-sidebar, custom-background, custom-logo, custom-header, custom-colors, custom-menu, featured-images, threaded-comments, editor-style, translation-ready, blog
+
+![header](https://raw.githubusercontent.com/emtiaz51921/Aari/master/screenshot.png)
+
+## Description
+
+Aari is a minimalist, responsive WordPress blog theme by Blog Way.\*\* It offers unlimited colors and flexible post layouts for images and text. Clean and modern in design, it includes full-width and sidebar templates, custom widgets, a post carousel, and an image lightbox—perfect for simple, elegant blogging.
+
+## Installation
+
+### Using The WordPress Dashboard
+
+1. Login your WordPress dashboard.
+2. Go to "Appearance" -> "Theme" and click on "Add New" button.
+3. Click on "Upload Theme" button and choose the theme's zip file you have downloaded.
+4. Click on "Install Now" button.
+5. Activate the theme.
+6. Now go to "Appearance" -> "Customize" to configure theme options.
+
+### Alternatively
+
+1. Login to your WordPress dashboard.
+2. Go to "Appearance" -> "Theme" and click on "Add New" button.
+3. Search for "Aari".
+4. Click on Install and Activate.
+
+If you need any help or assistance we'd be happy to help. Just drop a line here- https://imtiazshamim.com/contct
+
+## Contributing All
+
+Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+
+Please make sure to update tests as appropriate.
+
+## License
+
+[GNU](https://www.gnu.org/licenses/gpl-3.0.en.html)

@@ -1,0 +1,63 @@
+{
+	"version": 2,
+	"settings": {
+		"appearanceTools": true,
+		"color": {
+			"palette": [
+				{
+					"slug": "strong-blue",
+					"color": "#0073aa",
+					"name": "Strong Blue"
+				},
+				{
+					"slug": "lighter-blue",
+					"color": "#229fd8",
+					"name": "Lighter Blue"
+				},
+				{
+					"slug": "very-light-gray",
+					"color": "#eee",
+					"name": "Very Light Gray"
+				},
+				{
+					"slug": "very-dark-gray",
+					"color": "#444",
+					"name": "Very Dark Gray"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "800px",
+			"wideSize": "1140px"
+		},
+		"spacing": {
+			"units": [ "px", "em", "rem", "vh", "vw" ],
+			"padding": true,
+			"margin": true
+		},
+		"typography": {
+			"customFontSize": true,
+			"dropCap": true,
+			"fontFamilies": [
+				{
+					"fontFamily": "Poppins, sans-serif",
+					"slug": "primary",
+					"name": "Primary"
+				},
+				{
+					"fontFamily": "Merriweather, serif",
+					"slug": "secondary",
+					"name": "Secondary"
+				}
+			]
+		}
+	},
+	"styles": {
+		"spacing": {
+			"blockGap": "1.5rem"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--primary)"
+		}
+	}
+}
